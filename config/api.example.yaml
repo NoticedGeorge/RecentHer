@@ -1,0 +1,103 @@
+# RecentHer API 渠道配置（示例模板）
+#
+# 使用方式：复制本文件为 config/api.yaml，再按需配置渠道。
+# config/api.yaml 已被 .gitignore 忽略，不会上传到 Git 仓库。
+# 密钥建议通过环境变量注入，不要把真实 key 提交到仓库。
+# 支持 ${ENV_NAME} 写法，或者使用 api_key_env 字段。
+# 也可为渠道补充 headers、extra_body、api_key_header、api_key_prefix。
+#
+# 渠道类型:
+#   heuristic      本地规则分析，不需要网络和密钥
+#   openai_compatible  OpenAI / DeepSeek / Qwen / Moonshot / Ollama 等兼容接口
+#   anthropic       Anthropic Messages API
+#   gemini          Google Gemini generateContent API
+#
+# 示例（OpenRouter / 自建代理）:
+#   openrouter:
+#     type: openai_compatible
+#     base_url: https://openrouter.ai/api/v1
+#     model: openai/gpt-4.1-mini
+#     api_key_env: OPENROUTER_API_KEY
+#     headers:
+#       HTTP-Referer: http://localhost:8765
+#       X-Title: RecentHer
+
+app:
+  host: 127.0.0.1
+  port: 8765
+  default_channel: auto  # 优先使用已配置的 AI 渠道；无可用 AI 时回退 local
+  max_file_mb: 30
+  min_sample_messages: 1000
+
+llm:
+  max_context_chars: 32000
+  temperature: 0.2
+  chat_temperature: 0.85
+  chat_history_messages: 24
+  chat_history_chars: 12000
+  daily_react_max_days: 31
+  max_tokens: 4096
+  timeout_seconds: 90
+
+channels:
+  local:
+    type: heuristic
+    label: 本地规则（无需 API）
+    model: rule-based
+    description: 完全离线，快速提取轮廓、语言特征与表情使用；复杂语义不如大模型细腻。
+
+  openai:
+    type: openai_compatible
+    label: OpenAI
+    base_url: https://api.openai.com/v1
+    model: gpt-4.1-mini
+    api_key_env: OPENAI_API_KEY
+    api_key_required: true
+
+  deepseek:
+    type: openai_compatible
+    label: DeepSeek
+    base_url: https://api.deepseek.com/v1
+    model: deepseek-chat
+    daily_react: true
+    api_key_env: DEEPSEEK_API_KEY
+    api_key_required: true
+
+  qwen:
+    type: openai_compatible
+    label: 通义千问（兼容模式）
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model: qwen-plus
+    api_key_env: DASHSCOPE_API_KEY
+    api_key_required: true
+
+  moonshot:
+    type: openai_compatible
+    label: Moonshot / Kimi
+    base_url: https://api.moonshot.cn/v1
+    model: moonshot-v1-32k
+    api_key_env: MOONSHOT_API_KEY
+    api_key_required: true
+
+  ollama:
+    type: openai_compatible
+    label: 本地 Ollama
+    base_url: http://127.0.0.1:11434/v1
+    model: qwen2.5:7b
+    api_key_required: false
+
+  anthropic:
+    type: anthropic
+    label: Anthropic Claude
+    base_url: https://api.anthropic.com
+    model: claude-sonnet-4-20250514
+    api_key_env: ANTHROPIC_API_KEY
+    api_key_required: true
+
+  gemini:
+    type: gemini
+    label: Google Gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+    api_key_required: true

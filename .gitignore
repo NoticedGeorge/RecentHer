@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+frontend/node_modules/
+*.log
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+config/api.yaml
+config/*.local.yaml
+*.pem
+*.key
+
+# OS metadata
+.DS_Store
+Thumbs.db
+

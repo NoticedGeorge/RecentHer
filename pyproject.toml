@@ -1,0 +1,18 @@
+[project]
+name = "recenther"
+version = "1.1.0"
+description = "RecentHer：从聊天记录中蒸馏人物画像、情绪模式、共同记忆，并直接与角色聊天"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "George Wang" }]
+license = { text = "Apache-2.0" }
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+recenther = "persona_distiller.cli:main"
+persona-distiller = "persona_distiller.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

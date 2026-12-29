@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="从聊天记录中蒸馏人物画像、共同记忆、说话方式与表情包习惯，并在页面内直接和角色聊天"
+    />
+    <title>RecentHer · 聊天人格蒸馏器</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-screen">
+        <div class="boot-mark">RH</div>
+        <p data-boot-text>正在打开画像工作室…</p>
+      </div>
+    </div>
+    <script>
+      (() => {
+        let stored = "";
+        try {
+          stored = localStorage.getItem("recenther_language") || "";
+        } catch (_) {}
+        const language =
+          stored === "zh" || stored === "en"
+            ? stored
+            : (navigator.language || "zh").toLowerCase().startsWith("en")
+              ? "en"
+              : "zh";
+        document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+        document.title =
+          language === "en"
+            ? "RecentHer · Chat Persona Studio"
+            : "RecentHer · 聊天人格蒸馏器";
+        const bootText = document.querySelector("[data-boot-text]");
+        if (language === "en" && bootText) bootText.textContent = "Opening persona studio…";
+      })();
+    </script>
+    <div id="toast-root" aria-live="polite"></div>
+    <script type="module" src="/dist/main.js"></script>
+  </body>
+</html>
+
